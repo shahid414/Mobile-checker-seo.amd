@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
   api.searchParams.set('url', target.toString());
   api.searchParams.set('strategy', 'mobile');
   cats.forEach((c) => api.searchParams.append('category', c));
-  if (process.env.PSI_API_KEY) api.searchParams.set('key', process.env.PSI_API_KEY);
+  if (process.env.PSI_API_KEY) api.searchParams.set('key', process.env.PSI_API_KEY.trim());
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 55000);
@@ -54,7 +54,7 @@ module.exports = async (req, res) => {
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
       const msg = (data.error && data.error.message) || 'PageSpeed test failed';
-      return res.status(r.status === 429 ? 429 : 502).json({ error: msg });
+      return res.status(r.status === 429 ? 429 : 502).json({ error: msg, keyUsed: Boolean(process.env.PSI_API_KEY), keyLength: (process.env.PSI_API_KEY || '').trim().length });
     }
     const lr = data.lighthouseResult || {};
     const audits = {};
