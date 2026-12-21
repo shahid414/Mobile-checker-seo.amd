@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "Not on this page \u2014 use the Website Speed Test for LCP, INP and CLS, which runs Google Lighthouse."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I run a mobile SEO audit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "After every design change or new page template, and once a month on your top pages. Small template changes can break the viewport or headings site-wide."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I audit a competitor's page?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. The audit works on any public URL, so you can compare your page with the pages ranking above you."}
     }
   ]
 }
@@ -108,7 +118,7 @@
         <!-- Intro -->
         <div class="text-center animate-fade">
             <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">Mobile SEO Checker</h1>
-            <p class="text-[#A6A4A6] text-base sm:text-lg max-w-2xl mx-auto">Run a free mobile SEO audit on any page. We check the title, description, H1, canonical tag, viewport, structured data and images — everything Google weighs on mobile. This mobile website SEO checker audits viewport, tap targets, font sizes, and mobile-first indexing signals. Run a quick SEO mobile audit to see how your site performs for mobile visitors.</p>
+            <p class="text-[#A6A4A6] text-base sm:text-lg max-w-2xl mx-auto">Run a free mobile SEO audit on any page. This checker reads your page the way Google's smartphone crawler does, then scores the title, description, H1, canonical tag, viewport, structured data and image alt text, with the exact fix for every failing check.</p>
         </div>
 
         <!-- Tool -->
@@ -153,6 +163,43 @@
                 <p>It also checks content length — thin pages rarely rank. Run the audit on your homepage first, then on your highest-traffic inner pages, and fix the failing rows before you worry about anything else.</p>
         </section>
 
+
+        <!-- The 8 checks -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">The 8 checks in this mobile SEO audit</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">Title tag.</span> Present, and short enough to show in full on a phone search result, ideally under 60 characters.</li>
+                <li><span class="text-white font-medium">Meta description.</span> Present and in the 120 to 160 character range, so Google has a good snippet to show.</li>
+                <li><span class="text-white font-medium">One H1 heading.</span> Exactly one clear main heading that matches the page topic.</li>
+                <li><span class="text-white font-medium">Canonical tag.</span> Tells Google which URL is the main version of the page.</li>
+                <li><span class="text-white font-medium">Viewport tag.</span> Set to device width, so the page fits a phone screen instead of shrinking a desktop layout.</li>
+                <li><span class="text-white font-medium">Structured data.</span> Valid JSON-LD schema that helps Google understand the page.</li>
+                <li><span class="text-white font-medium">Image alt text.</span> Images described in words, for search engines and screen readers.</li>
+                <li><span class="text-white font-medium">Content length.</span> Enough real text to answer the search. Thin pages rarely rank.</li>
+            </ol>
+        </section>
+
+        <!-- Mobile vs desktop -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Mobile SEO vs desktop SEO: what is different?</h2>
+            <p>Google now indexes the mobile version of your site first. That is mobile-first indexing: if a heading, paragraph or link exists on desktop but is hidden or missing on mobile, Google may never count it.</p>
+            <p>Three things matter more on mobile than on desktop. First, the viewport tag, which desktop pages do not need. Second, tap targets and font size, because fingers are less precise than a mouse. Third, speed on a slower connection, which is why mobile Core Web Vitals use a mid-range phone profile.</p>
+            <p>This audit covers the on-page signals. Pair it with the <a href="/" class="text-[#F43F5E] underline">mobile friendliness checker</a> for layout and tap targets, and the <a href="/website-speed-test" class="text-[#F43F5E] underline">website speed test</a> for Lighthouse and Core Web Vitals.</p>
+        </section>
+
+        <!-- Fix order -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">What to fix first when checks fail</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">Viewport first.</span> Without it, every other mobile measurement is wrong.</li>
+                <li><span class="text-white font-medium">Then title and H1.</span> These tell Google and searchers what the page is about.</li>
+                <li><span class="text-white font-medium">Then description.</span> A good snippet earns the click on a small screen.</li>
+                <li><span class="text-white font-medium">Then canonical and schema.</span> These prevent duplicate and misunderstanding problems.</li>
+                <li><span class="text-white font-medium">Alt text and content last.</span> Important, but they rarely block a page on their own.</li>
+            </ol>
+            <p>Audit your homepage first, then the pages that bring traffic, calls or sales. Fix one page, re-run the audit, then move to the next.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +214,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Does it check Core Web Vitals?</h3>
                 <p class="text-[#A6A4A6] text-sm">Not on this page — use the Website Speed Test for LCP, INP and CLS, which runs Google Lighthouse.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">How often should I run a mobile SEO audit?</h3>
+                <p class="text-[#A6A4A6] text-sm">After every design change or new page template, and once a month on your top pages. Small template changes can break the viewport or headings site-wide.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Can I audit a competitor's page?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. The audit works on any public URL, so you can compare your page with the pages ranking above you.</p>
             </div>
         </section>
 
