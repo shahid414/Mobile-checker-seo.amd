@@ -81,6 +81,16 @@
         "@type": "Answer",
         "text": "Usually images, ads or embeds without reserved space. Give every image width and height and reserve space for anything that loads late."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good INP score?",
+      "acceptedAnswer": {"@type": "Answer", "text": "200 milliseconds or less is good. Between 200 and 500 milliseconds needs improvement, and over 500 milliseconds feels broken to visitors tapping buttons."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why do lab and field Core Web Vitals differ?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Lab data is one Lighthouse run on a simulated phone. Field data is 28 days of real Chrome visits on real devices and networks. Google ranks with field data where it exists."}
     }
   ]
 }
@@ -139,6 +149,29 @@
                 <p>Check mobile separately from desktop: the mobile field data is what applies to mobile searches, which is where most traffic usually is.</p>
         </section>
 
+
+        <!-- Thresholds -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Good, needs improvement, poor: the thresholds</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">LCP:</span> good at 2.5 seconds or less, needs improvement up to 4 seconds, poor above that.</li>
+                <li><span class="text-white font-medium">INP:</span> good at 200 milliseconds or less, needs improvement up to 500 milliseconds, poor above that.</li>
+                <li><span class="text-white font-medium">CLS:</span> good at 0.1 or less, needs improvement up to 0.25, poor above that.</li>
+            </ul>
+            <p>Google judges these at the 75th percentile of real visits: three quarters of your visitors must get the good score, not just your fastest test run.</p>
+        </section>
+
+        <!-- Fix order -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Which vital to fix first</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">CLS first, it is usually the quickest.</span> Width and height on every image, reserved space for banners and embeds.</li>
+                <li><span class="text-white font-medium">Then LCP.</span> Compress and correctly size the largest image, and stop it waiting behind scripts.</li>
+                <li><span class="text-white font-medium">Then INP.</span> Remove unused JavaScript and heavy plugins so taps get an instant response.</li>
+            </ol>
+            <p>Measure before and after each fix with the <a href="/website-speed-test" class="text-[#F43F5E] underline">website speed test</a>, and remember field data in Search Console takes about 28 days to reflect a fix.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -153,6 +186,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Why does my layout shift?</h3>
                 <p class="text-[#A6A4A6] text-sm">Usually images, ads or embeds without reserved space. Give every image width and height and reserve space for anything that loads late.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">What is a good INP score?</h3>
+                <p class="text-[#A6A4A6] text-sm">200 milliseconds or less is good. Between 200 and 500 milliseconds needs improvement, and over 500 milliseconds feels broken to visitors tapping buttons.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Why do lab and field Core Web Vitals differ?</h3>
+                <p class="text-[#A6A4A6] text-sm">Lab data is one Lighthouse run on a simulated phone. Field data is 28 days of real Chrome visits on real devices and networks. Google ranks with field data where it exists.</p>
             </div>
         </section>
 
