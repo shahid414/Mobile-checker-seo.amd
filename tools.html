@@ -83,6 +83,11 @@
         "@type": "Answer",
         "text": "Start with the Free Mobile Friendly Test on your homepage, then the Mobile SEO Checker, then the Website Speed Test. Those three cover most mobile problems."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pages can I test?",
+      "acceptedAnswer": {"@type": "Answer", "text": "As many as you like. For a full site, test one page per template: homepage, a service or product page, a blog post and the contact page."}
     }
   ]
 }
@@ -201,6 +206,32 @@
             </div>
         </section>
 
+
+        <!-- Which tool -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Which tool for which problem?</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Site looks broken on phones:</span> start with the <a href="/free-mobile-friendly-test" class="text-[#F43F5E] underline">free mobile friendly test</a>, then the <a href="/mobile-seo-checker" class="text-[#F43F5E] underline">mobile SEO checker</a>.</li>
+                <li><span class="text-white font-medium">Pages not indexing:</span> <a href="/robots-txt-tester" class="text-[#F43F5E] underline">robots.txt tester</a>, <a href="/sitemap-validator" class="text-[#F43F5E] underline">sitemap validator</a> and <a href="/canonical-tag-checker" class="text-[#F43F5E] underline">canonical tag checker</a>.</li>
+                <li><span class="text-white font-medium">Slow on mobile:</span> <a href="/website-speed-test" class="text-[#F43F5E] underline">website speed test</a> for Lighthouse scores and Core Web Vitals.</li>
+                <li><span class="text-white font-medium">Content differs on mobile:</span> <a href="/mobile-first-indexing-checker" class="text-[#F43F5E] underline">mobile-first indexing checker</a> compares what Googlebot sees on each version.</li>
+                <li><span class="text-white font-medium">Security warnings:</span> <a href="/ssl-checker" class="text-[#F43F5E] underline">SSL checker</a> for certificate and expiry problems.</li>
+            </ul>
+        </section>
+
+        <!-- Audit order -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">A 10-minute mobile audit, in order</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li>Run the homepage through the mobile friendly test. Fix viewport and overflow failures first.</li>
+                <li>Check titles, headings and parity in the mobile SEO checker.</li>
+                <li>Measure speed and Core Web Vitals. Compress the largest image if LCP fails.</li>
+                <li>Validate robots.txt, sitemap and canonicals so Google can crawl and index the fixed pages.</li>
+                <li>Re-run the same URLs to confirm every fix, then request indexing in Search Console.</li>
+            </ol>
+            <p>The <a href="/mobile-seo-checklist" class="text-[#F43F5E] underline">mobile SEO checklist</a> lists all 12 checks behind this routine.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -210,11 +241,15 @@
             </div>
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Do I need an API key?</h3>
-                <p class="text-[#A6A4A6] text-sm">No — except the Website Speed Test, which uses Google PageSpeed Insights. It works without a key for casual use; heavy use needs a free key.</p>
+                <p class="text-[#A6A4A6] text-sm">No. Every tool runs on our server, including the Website Speed Test with real Google Lighthouse data. You never need a key or an account.</p>
             </div>
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Which tool should I run first?</h3>
                 <p class="text-[#A6A4A6] text-sm">Start with the Free Mobile Friendly Test on your homepage, then the Mobile SEO Checker, then the Website Speed Test. Those three cover most mobile problems.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">How many pages can I test?</h3>
+                <p class="text-[#A6A4A6] text-sm">As many as you like. For a full site, test one page per template: homepage, a service or product page, a blog post and the contact page.</p>
             </div>
         </section>
     </main>
