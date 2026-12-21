@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "Yes \u2014 use the full URL including https://, not a relative path."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a canonical tag a directive or a hint?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A strong hint. Google usually follows it, but if your sitemap, internal links and redirects point elsewhere, Google may choose a different canonical."}
+    },
+    {
+      "@type": "Question",
+      "name": "Canonical tag or 301 redirect: which should I use?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Redirect when the duplicate URL should never be visited, like old pages. Use a canonical when both URLs must stay live, like tracking parameters or filter pages."}
     }
   ]
 }
@@ -153,6 +163,32 @@
                 <p>Common mistakes: a canonical that points to a different page, a canonical that points to itself on a duplicate, or no canonical at all. This checker shows the tag and whether it matches the URL you tested.</p>
         </section>
 
+
+        <!-- When needed -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">When canonical tags matter most</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Tracking parameters.</span> The same page shared with ?utm_source= creates a duplicate URL every time.</li>
+                <li><span class="text-white font-medium">www and non-www, http and https.</span> Four versions of every page unless redirects and canonicals agree.</li>
+                <li><span class="text-white font-medium">Trailing slash versions.</span> /page and /page/ can both serve the same content.</li>
+                <li><span class="text-white font-medium">Print and filter pages.</span> Printer-friendly and sorted versions of the same listing.</li>
+                <li><span class="text-white font-medium">Syndicated content.</span> The same article on two sites, where one should get the credit.</li>
+            </ul>
+        </section>
+
+        <!-- Mistakes -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Canonical mistakes that remove pages from Google</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Canonical to the homepage.</span> A template bug that points every page at the homepage tells Google only the homepage matters.</li>
+                <li><span class="text-white font-medium">Placeholder domain.</span> A staging or example domain left in the tag after launch.</li>
+                <li><span class="text-white font-medium">Canonical to a redirect or 404.</span> The signal points at a page that does not exist.</li>
+                <li><span class="text-white font-medium">Different canonical on mobile.</span> With mobile-first indexing, the mobile tag is the one Google reads. Compare both with the <a href="/mobile-first-indexing-checker" class="text-[#F43F5E] underline">mobile-first indexing checker</a>.</li>
+                <li><span class="text-white font-medium">Canonical plus noindex together.</span> Mixed signals that Google resolves by ignoring one of them.</li>
+            </ul>
+            <p>Check the homepage and one inner page after every site move or domain change, then confirm the rest with the <a href="/meta-tag-analyzer" class="text-[#F43F5E] underline">meta tag analyzer</a>.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +203,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Does the canonical have to be absolute?</h3>
                 <p class="text-[#A6A4A6] text-sm">Yes — use the full URL including https://, not a relative path.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Is a canonical tag a directive or a hint?</h3>
+                <p class="text-[#A6A4A6] text-sm">A strong hint. Google usually follows it, but if your sitemap, internal links and redirects point elsewhere, Google may choose a different canonical.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Canonical tag or 301 redirect: which should I use?</h3>
+                <p class="text-[#A6A4A6] text-sm">Redirect when the duplicate URL should never be visited, like old pages. Use a canonical when both URLs must stay live, like tracking parameters or filter pages.</p>
             </div>
         </section>
 
