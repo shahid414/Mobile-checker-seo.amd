@@ -1,1 +1,1 @@
-{"cleanUrls":true,"functions":{"api/render.js":{"maxDuration":10,"memory":1024}}}
+{"cleanUrls":true,"functions":{"api/render.js":{"maxDuration":10,"memory":1024},"api/pagespeed.js":{"maxDuration":60}}}

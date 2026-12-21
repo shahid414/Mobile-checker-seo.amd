@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mobile First Indexing Checker — Free Test in Seconds</title>
+    <title>Mobile Friendliness Checker — Free Test, No Signup</title>
     <!-- Meta Descriptions & SEO Keywords -->
-    <meta name="description" content="Free mobile friendliness checker — test any website for mobile friendly issues & mobile first indexing in seconds. Fast, free mobile friendly test, no signup.">
+    <meta name="description" content="Free mobile friendliness checker. Test any website for mobile friendly issues in seconds, with a real phone-browser check and a score out of 100. No signup.">
     <link rel="canonical" href="https://mobile-checker-seo-amd.vercel.app/">
-    <meta property="og:title" content="Mobile First Indexing Checker — Free Test in Seconds">
-    <meta property="og:description" content="Free mobile friendliness checker — test any website for mobile friendly issues & mobile first indexing in seconds. Fast, free mobile friendly test, no signup.">
+    <meta property="og:title" content="Mobile Friendliness Checker — Free Test, No Signup">
+    <meta property="og:description" content="Free mobile friendliness checker. Test any website for mobile friendly issues in seconds, with a real phone-browser check and a score out of 100. No signup.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mobile-checker-seo-amd.vercel.app/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Mobile First Indexing Checker — Free Test in Seconds">
-    <meta name="twitter:description" content="Free mobile friendliness checker — test any website for mobile friendly issues & mobile first indexing in seconds. Fast, free mobile friendly test, no signup.">
+    <meta name="twitter:title" content="Mobile Friendliness Checker — Free Test, No Signup">
+    <meta name="twitter:description" content="Free mobile friendliness checker. Test any website for mobile friendly issues in seconds, with a real phone-browser check and a score out of 100. No signup.">
     
     <!-- Favicon (Inline SVG Data URI for instant loading) -->
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -45,6 +45,22 @@
             animation: pulseGlow 4s infinite;
         }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mobile Friendliness Checker",
+  "url": "https://mobile-checker-seo-amd.vercel.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free mobile friendliness checker. Test any website for mobile friendly issues in seconds, with a real phone-browser check and a score out of 100. No signup."
+}
+    </script>
 </head>
 <body class="bg-[#0D0D0D] text-[#EDEDED] font-sans min-h-screen flex flex-col justify-between selection:bg-[#D9083C] selection:text-white">
 
@@ -71,10 +87,10 @@
         <div class="animate-fade">
             <!-- Primary H1 Incorporating Keywords -->
             <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-                Free Mobile Friendliness Test Tool & <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#D9083C] to-[#B80632]">Website Responsiveness Checker</span>
+                Free Mobile Friendliness Checker & <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#D9083C] to-[#B80632]">Website Responsiveness Checker</span>
             </h1>
             <p class="text-[#A6A4A6] max-w-3xl">
-                Check if any website is mobile-friendly. This <span class="text-[#F43F5E] font-medium">mobile first indexing test tool</span> fetches your page as a phone browser and reports real mobile usability issues — in seconds, free, no signup. Looking for a mobile friendly test website? Use it as a mobile friendly test tool before you publish changes, or a quick mobile site checker for client sites.
+                Check if any website is mobile-friendly. This checker fetches your page as a phone browser and reports real mobile usability issues — viewport, layout, font sizes and tap targets — in seconds, free, no signup. Need the step-by-step method instead? Read <a href="/how-to-check-mobile-friendly" class="text-[#F43F5E] font-medium underline">how to check if a website is mobile friendly</a>. For Google indexing parity, use the separate <a href="/mobile-first-indexing-checker" class="text-[#F43F5E] font-medium underline">mobile-first indexing checker</a>.
             </p>
         </div>
 
@@ -413,14 +429,9 @@
             results.classList.remove('hidden');
         }
 
-        // Google PageSpeed Insights API key (free, 25,000 tests/day).
-        // 1) Create a key at console.cloud.google.com (enable PageSpeed Insights API).
-        // 2) In Google Cloud Console, restrict the key: API restrictions -> only
-        //    "PageSpeed Insights API"; Application restrictions -> HTTP referrers ->
-        //    https://mobile-checker-seo-amd.vercel.app/*
-        // 3) Replace 'YOUR_PSI_API_KEY' below with the key. Until then the static
-        //    check above still works and the Lighthouse section stays hidden.
-        var PSI_API_KEY = 'YOUR_PSI_API_KEY';
+        // Lighthouse test apne server se chalta hai (/api/pagespeed).
+        // API key Vercel environment variable PSI_API_KEY mein rehti hai,
+        // page ke code mein kabhi nahi aati.
 
         function cwvColor(value, good, poor) {
             if (value === null || value === undefined) return 'text-[#A6A4A6]';
@@ -493,11 +504,8 @@
             box.innerHTML = '<p class="text-[#D9083C] text-sm animate-pulse">Google Lighthouse test chal raha hai… (20–40 second lag sakte hain)</p>';
             box.classList.remove('hidden');
             try {
-                var api = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed'
-                    + '?url=' + encodeURIComponent(url)
-                    + '&strategy=mobile'
-                    + '&category=performance&category=accessibility&category=best-practices&category=seo'
-                    + '&key=' + PSI_API_KEY;
+                var api = '/api/pagespeed?url=' + encodeURIComponent(url)
+                    + '&categories=performance,accessibility,best-practices,seo';
                 var res = await fetch(api);
                 var data = await res.json();
                 if (!res.ok) throw new Error((data.error && data.error.message) || 'PageSpeed test failed');
@@ -539,7 +547,7 @@
                 if (!res.ok) throw new Error(data.error || 'The test failed. Please try again.');
                 renderResults(data);
                 runRenderedTest(url, data, seq);
-                if (PSI_API_KEY && PSI_API_KEY !== 'YOUR_PSI_API_KEY') { runPsiTest(url); }
+                runPsiTest(url);
             } catch (err) {
                 showError(err.message || 'The test failed. Please try again.');
             } finally {

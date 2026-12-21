@@ -288,11 +288,9 @@
 
         var BTN_LABEL = 'Test Speed';
 
-        // Google PageSpeed Insights API key (free, 25,000 tests/day).
-        // Create a key at console.cloud.google.com (enable PageSpeed Insights API),
-        // restrict it to the PageSpeed Insights API + HTTP referrer
-        // https://mobile-checker-seo-amd.vercel.app/*, then replace the placeholder.
-        var PSI_API_KEY = 'YOUR_PSI_API_KEY';
+        // Lighthouse test apne server se chalta hai (/api/pagespeed).
+        // API key Vercel environment variable PSI_API_KEY mein rehti hai,
+        // page ke code mein kabhi nahi aati.
 
         function cwvColor(value, good, poor) {
             if (value === null || value === undefined) return 'text-[#A6A4A6]';
@@ -365,11 +363,6 @@
             if (!url) { alert('Please enter a valid target URL.'); return; }
             if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             try { new URL(url); } catch (e) { alert('Please enter a valid URL, e.g. https://example.com'); return; }
-            if (!PSI_API_KEY || PSI_API_KEY === 'YOUR_PSI_API_KEY') {
-                results.innerHTML = '<div class="p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 text-sm">The speed test needs a free Google PageSpeed Insights API key — it is not set up yet. Create one in Google Cloud Console and replace YOUR_PSI_API_KEY in this page.</div>';
-                results.classList.remove('hidden');
-                return;
-            }
             btn.disabled = true;
             btn.textContent = 'Testing…';
             btn.classList.add('opacity-60', 'cursor-not-allowed');
@@ -377,21 +370,31 @@
             results.innerHTML = '';
             loading.classList.remove('hidden');
             try {
-                var api = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed'
-                    + '?url=' + encodeURIComponent(url)
-                    + '&strategy=mobile'
-                    + '&category=performance'
-                    + '&key=' + PSI_API_KEY;
+                var api = '/api/pagespeed?url=' + encodeURIComponent(url) + '&categories=performance';
                 var res = await fetch(api);
                 var data = await res.json();
                 if (!res.ok) throw new Error((data.error && data.error.message) || 'PageSpeed test failed');
                 renderSpeed(parsePsi(data.lighthouseResult));
             } catch (err) {
-                var msg = (err.message || '').indexOf('Quota') !== -1
-                    ? 'Google ki daily limit khatam ho gayi hai — kal phir try karein.'
-                    : 'The speed test could not run right now — please try again in a moment.';
-                results.innerHTML = '<div class="p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-sm">' + escapeHtml(msg) + '</div>';
-                results.classList.remove('hidden');
+                // Lighthouse quota full ya fail ho to apna server response check chalao,
+                // taake user ko khaali error ki jagah asli result mile.
+                try {
+                    var chk = await fetch('/api/check?url=' + encodeURIComponent(url));
+                    var cd = await chk.json();
+                    if (!chk.ok) throw new Error(cd.error || 'check failed');
+                    var ms = cd.loadMs;
+                    var verdict2 = ms <= 800 ? 'Fast server response' : ms <= 2000 ? 'Server response needs work' : 'Slow server response';
+                    results.innerHTML = verdictHtml(verdict2, ms <= 800 ? 90 : ms <= 2000 ? 60 : 35)
+                        + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">'
+                        + '<div class="bg-[#0D0D0D]/60 p-4 rounded-xl border border-[#252525]"><div class="text-xs text-[#7A7A7A]">Server response (phone browser)</div><div class="font-bold text-lg ' + cwvColor(ms, 800, 2000) + '">' + ms + ' ms</div><div class="text-xs text-[#7A7A7A] mt-1">Good: 800ms or less</div></div>'
+                        + '<div class="bg-[#0D0D0D]/60 p-4 rounded-xl border border-[#252525]"><div class="text-xs text-[#7A7A7A]">Mobile friendliness score</div><div class="font-bold text-lg text-white">' + cd.score + '/100</div><div class="text-xs text-[#7A7A7A] mt-1">From the same live fetch</div></div>'
+                        + '</div>'
+                        + '<p class="text-[#7A7A7A] text-xs leading-relaxed">Google Lighthouse is busy right now, so this is our own live server response check. Run the test again in a few minutes for full Lighthouse scores and Core Web Vitals.</p>';
+                    results.classList.remove('hidden');
+                } catch (err2) {
+                    results.innerHTML = '<div class="p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-sm">The speed test could not run right now — please try again in a moment.</div>';
+                    results.classList.remove('hidden');
+                }
             } finally {
                 loading.classList.add('hidden');
                 btn.disabled = false;
