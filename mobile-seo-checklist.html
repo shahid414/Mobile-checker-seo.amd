@@ -81,6 +81,16 @@
         "@type": "Answer",
         "text": "Yes, but mobile first \u2014 Google ranks the mobile version, and most visitors arrive on a phone."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What score should I aim for?",
+      "acceptedAnswer": {"@type": "Answer", "text": "80 or above on the mobile friendliness score means the essentials are in place. Fix any failed check first; warnings can wait for the next round."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to check every page?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Check one page per template: homepage, a service or product page, a blog post, the contact page. Template-level fixes cover every page using that template."}
     }
   ]
 }
@@ -127,6 +137,31 @@
                 <p>Make it a habit: after every design change, after every new page template, and once a month on your top pages. A site that passes all twelve rarely has mobile problems.</p>
         </section>
 
+
+        <!-- Failures -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">The failures we see most often</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">No viewport tag.</span> The page renders at desktop width and shrinks. Every other check fails with it.</li>
+                <li><span class="text-white font-medium">Horizontal scrolling.</span> One wide table or banner pushes the whole page sideways on a 360 pixel screen.</li>
+                <li><span class="text-white font-medium">Tiny tap targets.</span> Links packed into a footer or menu that fingers cannot hit accurately.</li>
+                <li><span class="text-white font-medium">Slow largest image.</span> A multi-megabyte hero photo is the usual reason LCP fails on mobile data.</li>
+                <li><span class="text-white font-medium">Content trimmed for mobile.</span> Sections hidden or removed on phones are invisible to Google's smartphone crawler.</li>
+            </ul>
+        </section>
+
+        <!-- Routine -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">A simple monthly routine</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li>Run the homepage and your top three landing pages through the <a href="/free-mobile-friendly-test" class="text-[#F43F5E] underline">free mobile friendly test</a>.</li>
+                <li>Check the same pages in the <a href="/mobile-seo-checker" class="text-[#F43F5E] underline">mobile SEO checker</a> for titles, headings and parity.</li>
+                <li>Measure speed and Core Web Vitals with the <a href="/website-speed-test" class="text-[#F43F5E] underline">website speed test</a>.</li>
+                <li>Fix failures in checklist order, then re-run the same URLs to confirm.</li>
+            </ol>
+            <p>Ten minutes a month catches template changes and plugin updates before they cost traffic.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -141,6 +176,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Should I check desktop too?</h3>
                 <p class="text-[#A6A4A6] text-sm">Yes, but mobile first — Google ranks the mobile version, and most visitors arrive on a phone.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">What score should I aim for?</h3>
+                <p class="text-[#A6A4A6] text-sm">80 or above on the mobile friendliness score means the essentials are in place. Fix any failed check first; warnings can wait for the next round.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Do I need to check every page?</h3>
+                <p class="text-[#A6A4A6] text-sm">Check one page per template: homepage, a service or product page, a blog post, the contact page. Template-level fixes cover every page using that template.</p>
             </div>
         </section>
 
