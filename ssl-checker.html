@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "The checker will tell you straight away: no certificate exists because the site does not use HTTPS."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a free SSL certificate good enough?",
+      "acceptedAnswer": {"@type": "Answer", "text": "For most sites, yes. Free certificates encrypt the same way paid ones do. The difference is validation level and support, not security strength."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does HTTPS make a site faster?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Indirectly. Modern protocols like HTTP/2 and HTTP/3, which speed up loading, only work over HTTPS."}
     }
   ]
 }
@@ -153,6 +163,30 @@
                 <p>Certificates expire — usually after 90 days for free ones and a year for paid ones. This checker reads the expiry date from public certificate logs, so you can renew before visitors ever see a warning.</p>
         </section>
 
+
+        <!-- Problems -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">SSL problems this checker helps you catch</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Expired certificate.</span> Browsers block the whole site with a warning page. The most common and most costly SSL failure.</li>
+                <li><span class="text-white font-medium">Certificate about to expire.</span> Free certificates last about 90 days. Knowing the date lets you renew in time.</li>
+                <li><span class="text-white font-medium">No HTTPS at all.</span> Plain HTTP pages are marked Not Secure, and forms on them warn visitors before they type.</li>
+                <li><span class="text-white font-medium">Wrong domain on the certificate.</span> A certificate issued for another domain triggers the same warning as an expired one.</li>
+            </ul>
+        </section>
+
+        <!-- After HTTPS -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">After installing HTTPS, check these too</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">Redirects.</span> http and www versions should land on the final https URL in one hop. Verify with the <a href="/http-status-checker" class="text-[#F43F5E] underline">HTTP status checker</a>.</li>
+                <li><span class="text-white font-medium">Canonicals.</span> Every canonical should use the https address, not the old http one. Check with the <a href="/canonical-tag-checker" class="text-[#F43F5E] underline">canonical tag checker</a>.</li>
+                <li><span class="text-white font-medium">Sitemap and robots.</span> Both files should list https URLs only.</li>
+                <li><span class="text-white font-medium">Mixed content.</span> Images or scripts still loaded over http break the padlock on an https page.</li>
+            </ol>
+            <p>HTTPS is also part of the <a href="/mobile-seo-checker" class="text-[#F43F5E] underline">mobile SEO audit</a>, because Google's smartphone crawler expects a secure mobile version.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +201,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">What if the site has no HTTPS?</h3>
                 <p class="text-[#A6A4A6] text-sm">The checker will tell you straight away: no certificate exists because the site does not use HTTPS.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Is a free SSL certificate good enough?</h3>
+                <p class="text-[#A6A4A6] text-sm">For most sites, yes. Free certificates encrypt the same way paid ones do. The difference is validation level and support, not security strength.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Does HTTPS make a site faster?</h3>
+                <p class="text-[#A6A4A6] text-sm">Indirectly. Modern protocols like HTTP/2 and HTTP/3, which speed up loading, only work over HTTPS.</p>
             </div>
         </section>
 
