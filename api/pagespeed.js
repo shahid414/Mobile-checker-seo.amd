@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
       const msg = (data.error && data.error.message) || 'PageSpeed test failed';
-      return res.status(r.status === 429 ? 429 : 502).json({ error: msg, keyUsed: Boolean(psiKey), keyLength: psiKey.length, envNames: Object.keys(process.env).filter(k=>/API|KEY|PAGE|PSI/.test(k)) });
+      return res.status(r.status === 429 ? 429 : 502).json({ error: msg, keyUsed: Boolean(psiKey), keyLength: psiKey.length, envNames: Object.keys(process.env).filter(k=>/API|KEY|PAGE|PSI|VERCEL/.test(k)) });
     }
     const lr = data.lighthouseResult || {};
     const audits = {};
