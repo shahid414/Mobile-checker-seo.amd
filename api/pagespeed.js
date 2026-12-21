@@ -45,7 +45,8 @@ module.exports = async (req, res) => {
   api.searchParams.set('url', target.toString());
   api.searchParams.set('strategy', 'mobile');
   cats.forEach((c) => api.searchParams.append('category', c));
-  if (process.env.PSI_API_KEY) api.searchParams.set('key', process.env.PSI_API_KEY.trim());
+  const psiKey = (process.env.PAGESPEED_API_KEY || process.env.PSI_API_KEY || '').trim();
+  if (psiKey) api.searchParams.set('key', psiKey);
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 55000);
@@ -54,7 +55,7 @@ module.exports = async (req, res) => {
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
       const msg = (data.error && data.error.message) || 'PageSpeed test failed';
-      return res.status(r.status === 429 ? 429 : 502).json({ error: msg, keyUsed: Boolean(process.env.PSI_API_KEY), keyLength: (process.env.PSI_API_KEY || '').trim().length });
+      return res.status(r.status === 429 ? 429 : 502).json({ error: msg, keyUsed: Boolean(psiKey), keyLength: psiKey.length });
     }
     const lr = data.lighthouseResult || {};
     const audits = {};
@@ -76,7 +77,7 @@ module.exports = async (req, res) => {
         categories: lr.categories || {},
         audits,
       },
-      keyUsed: Boolean(process.env.PSI_API_KEY),
+      keyUsed: Boolean(psiKey),
     });
   } catch (e) {
     return res.status(502).json({ error: 'Lighthouse test abhi nahi chal saka — thodi der baad try karein.' });
