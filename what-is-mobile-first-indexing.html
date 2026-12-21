@@ -81,6 +81,16 @@
         "@type": "Answer",
         "text": "Search Console \u2192 URL Inspection \u2192 Test live URL \u2192 View tested page shows the rendered HTML and a screenshot from Google's own crawler."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does mobile-first indexing affect desktop rankings?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Google keeps one index, built from the mobile version of pages. That same index serves desktop search results, so a weak mobile version hurts both."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is responsive design required?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Not required, but it is the easiest way to keep parity. Dynamic serving and separate mobile URLs can work if content, tags and structured data truly match."}
     }
   ]
 }
@@ -133,6 +143,30 @@
                 <p>Anything that exists only on desktop is invisible to Google. Fix the differing rows first, then re-run the check on the same URL to confirm the fix.</p>
         </section>
 
+
+        <!-- Myths -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Common misunderstandings</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">"Mobile-first means mobile-only."</span> No. Desktop visitors still see your desktop design. Only Google's indexing uses the mobile version.</li>
+                <li><span class="text-white font-medium">"A separate m. site is better."</span> Separate mobile URLs create the parity problems Google warns about. Responsive design is the safe default.</li>
+                <li><span class="text-white font-medium">"Hidden mobile content still counts."</span> Content behind tabs or accordions counts, but content removed from the mobile HTML does not exist for Google.</li>
+                <li><span class="text-white font-medium">"It only affects mobile rankings."</span> There is one index. The mobile version decides rankings for desktop searches too.</li>
+            </ul>
+        </section>
+
+        <!-- Prepare -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">How to prepare your site</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">Compare both versions.</span> Run your key pages through the <a href="/mobile-first-indexing-checker" class="text-[#F43F5E] underline">mobile-first indexing checker</a> and note every differing signal.</li>
+                <li><span class="text-white font-medium">Restore missing content.</span> Text, headings, links and structured data must match on mobile.</li>
+                <li><span class="text-white font-medium">Fix lazy loading.</span> Content must load when it scrolls into view, not after a tap or swipe.</li>
+                <li><span class="text-white font-medium">Check speed on mobile.</span> Slow mobile pages waste crawl budget. Measure with the <a href="/website-speed-test" class="text-[#F43F5E] underline">website speed test</a>.</li>
+            </ol>
+            <p>Responsive sites usually pass already. The work matters most for older themes and separate mobile versions.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -147,6 +181,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">How do I see what Googlebot Smartphone sees?</h3>
                 <p class="text-[#A6A4A6] text-sm">Search Console → URL Inspection → Test live URL → View tested page shows the rendered HTML and a screenshot from Google's own crawler.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Does mobile-first indexing affect desktop rankings?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. Google keeps one index, built from the mobile version of pages. That same index serves desktop search results, so a weak mobile version hurts both.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Is responsive design required?</h3>
+                <p class="text-[#A6A4A6] text-sm">Not required, but it is the easiest way to keep parity. Dynamic serving and separate mobile URLs can work if content, tags and structured data truly match.</p>
             </div>
         </section>
 
