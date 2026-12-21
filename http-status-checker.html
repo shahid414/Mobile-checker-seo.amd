@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "More than one hop is wasteful. Google follows up to 10, but users and crawlers both prefer a single direct redirect."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a soft 404?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A page that says not found to visitors but returns 200 to Google. Search Console flags these. Return a real 404 status for missing pages."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do redirects slow down mobile pages?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every hop is another round trip on a slow mobile connection. One direct redirect is fine; chains are not."}
     }
   ]
 }
@@ -153,6 +163,32 @@
                 <p>Chains matter: every extra redirect hop slows the page and leaks ranking value. A chain of three or more redirects should be shortened to a single 301 from the old URL straight to the final one.</p>
         </section>
 
+
+        <!-- Codes -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Status codes you will actually meet</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">200 OK.</span> The page loaded. This is what every sitemap URL should return.</li>
+                <li><span class="text-white font-medium">301 Moved Permanently.</span> The page has a new home forever. Ranking value moves with it.</li>
+                <li><span class="text-white font-medium">302 Found.</span> A temporary move. Google keeps the old URL in the index.</li>
+                <li><span class="text-white font-medium">404 Not Found.</span> The page does not exist. Fine for truly deleted pages, bad for pages you still link to.</li>
+                <li><span class="text-white font-medium">410 Gone.</span> Deleted on purpose and forever. Google drops it faster than a 404.</li>
+                <li><span class="text-white font-medium">500 Server Error.</span> Your server failed. Google retries, then drops pages that keep failing.</li>
+            </ul>
+        </section>
+
+        <!-- When check -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">When to check HTTP status</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">After a site move or redesign.</span> Old URLs must 301 to their new homes, not 404.</li>
+                <li><span class="text-white font-medium">After changing domain or HTTPS.</span> Every old version should land on the final URL in one hop.</li>
+                <li><span class="text-white font-medium">When traffic drops suddenly.</span> A server error or redirect loop can remove pages within days.</li>
+                <li><span class="text-white font-medium">Before submitting a sitemap.</span> Every listed URL should return 200. Validate the file with the <a href="/sitemap-validator" class="text-[#F43F5E] underline">sitemap validator</a>.</li>
+            </ul>
+            <p>Redirects also interact with canonicals: a page that redirects should not also carry a canonical to somewhere else. Check that with the <a href="/canonical-tag-checker" class="text-[#F43F5E] underline">canonical tag checker</a>.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +203,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">How many redirects are too many?</h3>
                 <p class="text-[#A6A4A6] text-sm">More than one hop is wasteful. Google follows up to 10, but users and crawlers both prefer a single direct redirect.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">What is a soft 404?</h3>
+                <p class="text-[#A6A4A6] text-sm">A page that says "not found" to visitors but returns 200 to Google. Search Console flags these. Return a real 404 status for missing pages.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Do redirects slow down mobile pages?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. Every hop is another round trip on a slow mobile connection. One direct redirect is fine; chains are not.</p>
             </div>
         </section>
 
