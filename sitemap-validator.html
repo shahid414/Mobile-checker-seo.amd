@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "Up to 50,000 URLs or 50 MB uncompressed per file. Bigger sites split into several sitemaps under one index."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does submitting a sitemap guarantee indexing?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. A sitemap helps Google discover pages, but Google still decides what to index. Thin or duplicate pages may stay out even when listed."}
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I update my sitemap?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Whenever pages are added, removed or meaningfully changed. Most CMS and site generators update it automatically; static sites need a rebuild and re-upload."}
     }
   ]
 }
@@ -153,6 +163,32 @@
                 <p>A good sitemap lists only real, working URLs that return 200, and carries a lastmod date on each entry so Google knows what changed. This validator checks the format, counts the URLs and shows whether lastmod dates are present.</p>
         </section>
 
+
+        <!-- Good sitemap -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">What a good sitemap looks like</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Only live, indexable URLs.</span> Every entry returns 200 and is allowed in robots.txt.</li>
+                <li><span class="text-white font-medium">Canonical URLs only.</span> List the main version of each page, not duplicates or redirects.</li>
+                <li><span class="text-white font-medium">Honest lastmod dates.</span> The date the page really changed, not today's date on every entry.</li>
+                <li><span class="text-white font-medium">Listed in robots.txt.</span> One Sitemap line helps every crawler find it.</li>
+                <li><span class="text-white font-medium">Submitted in Search Console.</span> Enter just sitemap.xml and Google reports any errors it finds.</li>
+            </ul>
+        </section>
+
+        <!-- Mistakes -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Common sitemap mistakes</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Dead URLs.</span> Deleted pages left in the sitemap waste crawl budget and signal neglect.</li>
+                <li><span class="text-white font-medium">Blocked URLs.</span> Pages disallowed in robots.txt should not be in the sitemap. Check both files together with the <a href="/robots-txt-tester" class="text-[#F43F5E] underline">robots.txt tester</a>.</li>
+                <li><span class="text-white font-medium">Noindex pages included.</span> Asking Google to index and not index the same page confuses the signal.</li>
+                <li><span class="text-white font-medium">Wrong domain.</span> Placeholder or old domains left in entries after a site move.</li>
+                <li><span class="text-white font-medium">Fake lastmod.</span> Updating every date daily teaches Google to ignore your dates entirely.</li>
+            </ul>
+            <p>A clean sitemap will not rank a page by itself, but a broken one can keep good pages undiscovered for weeks.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +203,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">How many URLs can a sitemap hold?</h3>
                 <p class="text-[#A6A4A6] text-sm">Up to 50,000 URLs or 50 MB uncompressed per file. Bigger sites split into several sitemaps under one index.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Does submitting a sitemap guarantee indexing?</h3>
+                <p class="text-[#A6A4A6] text-sm">No. A sitemap helps Google discover pages, but Google still decides what to index. Thin or duplicate pages may stay out even when listed.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">How often should I update my sitemap?</h3>
+                <p class="text-[#A6A4A6] text-sm">Whenever pages are added, removed or meaningfully changed. Most CMS and site generators update it automatically; static sites need a rebuild and re-upload.</p>
             </div>
         </section>
 
