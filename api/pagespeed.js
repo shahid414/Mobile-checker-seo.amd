@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
       const msg = (data.error && data.error.message) || 'PageSpeed test failed';
-      return res.status(r.status === 429 ? 429 : 502).json({ error: msg, keyUsed: Boolean(psiKey), keyLength: psiKey.length, vercelEnv: process.env.VERCEL_ENV, targetEnv: process.env.VERCEL_TARGET_ENV, project: process.env.VERCEL_PROJECT_NAME });
+      return res.status(r.status === 429 ? 429 : 502).json({ error: msg });
     }
     const lr = data.lighthouseResult || {};
     const audits = {};
