@@ -89,6 +89,11 @@
         "@type": "Answer",
         "text": "After every design change and every new page template \u2014 and once a month on your top pages as a routine check."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Did Google replace the test with anything?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Not with a single tool. The checks moved into Lighthouse, PageSpeed Insights and Search Console URL Inspection, which is why most people now use a free checker for the quick answer."}
     }
   ]
 }
@@ -141,6 +146,31 @@
                 <p>If a page fails, fix the viewport tag first — every other measurement depends on it. Then fix overflow, then tap targets, then speed. Test again after each fix: the fastest way to confirm a fix is to re-run the same test on the same URL.</p>
         </section>
 
+
+        <!-- Timeline -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">What changed, and when</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">2015.</span> Google launches the Mobile-Friendly Test and starts rewarding mobile-friendly pages.</li>
+                <li><span class="text-white font-medium">2019 to 2023.</span> Mobile-first indexing rolls out site by site. The mobile version becomes the version Google ranks.</li>
+                <li><span class="text-white font-medium">December 2023.</span> Google retires the Mobile-Friendly Test tool and the Mobile Usability report in Search Console.</li>
+                <li><span class="text-white font-medium">July 2024.</span> Google crawls every remaining site with Googlebot Smartphone only. There is no desktop index left.</li>
+            </ul>
+            <p>The tool is gone, but the requirement is not. Mobile usability is now simply how Google sees your whole site.</p>
+        </section>
+
+        <!-- Which tool -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Which replacement should you use?</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Quick pass or fail:</span> the <a href="/free-mobile-friendly-test" class="text-[#F43F5E] underline">free mobile friendly test</a> on this site, seconds per page.</li>
+                <li><span class="text-white font-medium">Speed and Core Web Vitals:</span> PageSpeed Insights, or our <a href="/website-speed-test" class="text-[#F43F5E] underline">website speed test</a> running the same Lighthouse engine.</li>
+                <li><span class="text-white font-medium">What Google indexed:</span> Search Console URL Inspection, plus the <a href="/mobile-first-indexing-checker" class="text-[#F43F5E] underline">mobile-first indexing checker</a> for mobile vs desktop parity.</li>
+                <li><span class="text-white font-medium">Seeing it yourself:</span> Chrome DevTools device mode at 360 and 390 pixels, then a real phone.</li>
+            </ul>
+            <p>For the full method, read <a href="/how-to-check-mobile-friendly" class="text-[#F43F5E] underline">how to check if a website is mobile friendly</a>.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -163,6 +193,10 @@
                     <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Is Google's mobile-friendly test still available?</h3>
                 <p class="text-[#A6A4A6] text-sm">No. Google shut the tool down in December 2023. The Google mobile friendly checker is gone, but free alternatives (like this site) run the same checks.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Did Google replace the test with anything?</h3>
+                <p class="text-[#A6A4A6] text-sm">Not with a single tool. The checks moved into Lighthouse, PageSpeed Insights and Search Console URL Inspection, which is why most people now use a free checker like this one for the quick answer.</p>
             </div>
         </section>
 
