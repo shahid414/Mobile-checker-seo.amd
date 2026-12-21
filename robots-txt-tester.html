@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "It points crawlers to your sitemap.xml so they can discover all your pages faster."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does Google take to notice a robots.txt change?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Google usually re-reads robots.txt within a day, but pages already blocked can take longer to come back. Fix the file, then request indexing for your key pages in Search Console."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I block AI crawlers in robots.txt?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add a User-agent group for the AI crawler by name with Disallow: /. Well-behaved crawlers obey it, though robots.txt is a request, not a lock."}
     }
   ]
 }
@@ -153,6 +163,32 @@
                 <p>A single wrong line — Disallow: / — can remove a whole site from Google. That is why this tester flags it immediately when Googlebot is blocked, and why you should test robots.txt after every change.</p>
         </section>
 
+
+        <!-- Rules explained -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Robots.txt rules explained</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">User-agent:</span> which crawler the rules apply to. <span class="text-white">User-agent: *</span> means every crawler.</li>
+                <li><span class="text-white font-medium">Disallow:</span> a path crawlers must not visit, for example <span class="text-white">Disallow: /admin/</span>. An empty Disallow allows everything.</li>
+                <li><span class="text-white font-medium">Allow:</span> an exception inside a blocked folder, for example allowing one public page inside a private area.</li>
+                <li><span class="text-white font-medium">Sitemap:</span> the full address of your sitemap.xml, so crawlers find every page.</li>
+            </ul>
+            <p>Rules apply to the path only, not the whole domain. <span class="text-white">Disallow: /</span> is the dangerous one: it blocks every page on the site.</p>
+        </section>
+
+        <!-- Mistakes -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Common robots.txt mistakes that kill traffic</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Staging block left live.</span> Development sites block all crawlers, and the block often ships to production by accident.</li>
+                <li><span class="text-white font-medium">Blocking CSS and JavaScript.</span> Google needs those files to render your mobile page. Blocking them can hurt mobile rankings.</li>
+                <li><span class="text-white font-medium">Using robots.txt to hide pages.</span> A blocked page can still appear in results without a description. Use noindex to remove a page properly.</li>
+                <li><span class="text-white font-medium">Wrong file location.</span> The file must sit at the domain root: example.com/robots.txt. A copy inside a folder does nothing.</li>
+                <li><span class="text-white font-medium">No sitemap line.</span> Not fatal, but a free discovery channel wasted.</li>
+            </ul>
+            <p>Test after every site move, redesign or CMS update. Then check the <a href="/sitemap-validator" class="text-[#F43F5E] underline">sitemap validator</a> and <a href="/mobile-first-indexing-checker" class="text-[#F43F5E] underline">mobile-first indexing checker</a> to confirm Google sees the full site.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +203,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">What is the Sitemap line for?</h3>
                 <p class="text-[#A6A4A6] text-sm">It points crawlers to your sitemap.xml so they can discover all your pages faster.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">How long does Google take to notice a robots.txt change?</h3>
+                <p class="text-[#A6A4A6] text-sm">Google usually re-reads robots.txt within a day, but pages already blocked can take longer to come back. Fix the file, then request indexing for your key pages in Search Console.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Can I block AI crawlers in robots.txt?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. Add a User-agent group for the AI crawler by name with Disallow: /. Well-behaved crawlers obey it, though robots.txt is a request, not a lock.</p>
             </div>
         </section>
 
