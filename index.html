@@ -61,6 +61,18 @@
   "description": "Free mobile friendliness checker. Test any website for mobile friendly issues in seconds, with a real phone-browser check and a score out of 100. No signup."
 }
     </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this mobile friendliness checker really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste any public URL and run the test as often as you like. No signup and no account."}},
+    {"@type": "Question", "name": "What does the checker actually test?", "acceptedAnswer": {"@type": "Answer", "text": "It fetches your page as a phone browser, then checks the viewport tag, responsive CSS, font sizes, layout width and tap targets. A real-browser check and Google Lighthouse scores follow the first result."}},
+    {"@type": "Question", "name": "What score counts as mobile friendly?", "acceptedAnswer": {"@type": "Answer", "text": "80 to 100 means mobile friendly. 50 to 79 needs work. Below 50 usually means a missing viewport tag or no responsive layout."}},
+    {"@type": "Question", "name": "Why did Google retire its Mobile-Friendly Test?", "acceptedAnswer": {"@type": "Answer", "text": "Google retired the tool in December 2023 and moved mobile usability reporting into Search Console and Lighthouse. This checker replaces the quick public test."}}
+  ]
+}
+    </script>
 </head>
 <body class="bg-[#0D0D0D] text-[#EDEDED] font-sans min-h-screen flex flex-col justify-between selection:bg-[#D9083C] selection:text-white">
 
@@ -204,6 +216,28 @@
                     <li><span class="text-amber-400 font-semibold">50–79 — Needs work:</span> fix the failed checks listed in the recommendations.</li>
                     <li><span class="text-red-400 font-semibold">Below 50 — Not mobile friendly:</span> the page likely has a missing viewport or no responsive layout.</li>
                 </ul>
+            </div>
+        </section>
+
+
+        <!-- FAQ -->
+        <section class="space-y-4">
+            <h2 class="text-2xl font-bold text-white">Mobile friendliness checker FAQ</h2>
+            <div class="bg-[#151515] border border-[#252525] p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Is this mobile friendliness checker really free?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. Paste any public URL and run the test as often as you like. No signup and no account.</p>
+            </div>
+            <div class="bg-[#151515] border border-[#252525] p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">What does the checker actually test?</h3>
+                <p class="text-[#A6A4A6] text-sm">It fetches your page as a phone browser, then checks the viewport tag, responsive CSS, font sizes, layout width and tap targets. A real-browser check and Google Lighthouse scores follow the first result.</p>
+            </div>
+            <div class="bg-[#151515] border border-[#252525] p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">What score counts as mobile friendly?</h3>
+                <p class="text-[#A6A4A6] text-sm">80 to 100 means mobile friendly. 50 to 79 needs work. Below 50 usually means a missing viewport tag or no responsive layout.</p>
+            </div>
+            <div class="bg-[#151515] border border-[#252525] p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Why did Google retire its Mobile-Friendly Test?</h3>
+                <p class="text-[#A6A4A6] text-sm">Google retired the tool in December 2023 and moved mobile usability reporting into Search Console and Lighthouse. This checker replaces the quick public test. The full story is in our guide: <a href="/google-mobile-friendly-test-retired" class="text-[#F43F5E] underline">Google's Mobile Friendly Test is gone, what to use now</a>.</p>
             </div>
         </section>
 

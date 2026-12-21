@@ -111,7 +111,7 @@
 
         <div class="bg-[#D9083C]/10 border border-[#D9083C]/30 p-6 rounded-2xl text-center">
             <p class="text-[#D4D4D4] mb-3">Try it on your own site — free, no signup.</p>
-            <a href="/mobile-seo-checker" class="inline-block bg-[#D9083C] hover:bg-[#D9083C] text-white font-bold px-8 py-3 rounded-lg transition shadow-lg shadow-[#D9083C]/20">Mobile SEO Checker →</a>
+            <a href="/" class="inline-block bg-[#D9083C] hover:bg-[#B80632] text-white font-bold px-8 py-3 rounded-lg transition shadow-lg shadow-[#D9083C]/20">Run the free mobile friendliness checker →</a>
         </div>
 
         <!-- Method 1: Use a free mobile friendly test -->
@@ -139,6 +139,41 @@
                 <p>No tool replaces this. Do it on at least two browsers — Chrome and Safari — before every launch.</p>
         </section>
 
+
+        <!-- Signs checklist -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Signs your website is not mobile friendly</h2>
+            <p>You do not need a tool to spot the worst problems. Open the page on a phone and look for these signs:</p>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Sideways scrolling</span> — the page is wider than the screen, so you must swipe left and right to read a line.</li>
+                <li><span class="text-white font-medium">Tiny text</span> — you have to pinch-zoom before you can read a paragraph.</li>
+                <li><span class="text-white font-medium">Buttons too close together</span> — tapping one link often opens the wrong one.</li>
+                <li><span class="text-white font-medium">A pop-up covers everything</span> — a banner or newsletter box blocks the page and is hard to close.</li>
+                <li><span class="text-white font-medium">The menu does not work</span> — the hamburger menu does not open, or menu items are cut off.</li>
+                <li><span class="text-white font-medium">Forms are painful</span> — fields zoom in, labels disappear, or the submit button sits below the keyboard.</li>
+            </ul>
+            <p>One sign is a warning. Two or more mean mobile visitors are struggling, and Google sees the same page they do.</p>
+        </section>
+
+        <!-- Score and fix order -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">What your score means, and what to fix first</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-emerald-400 font-semibold">80–100, mobile friendly:</span> the page passes the checks that matter. Test your other key pages the same way.</li>
+                <li><span class="text-amber-400 font-semibold">50–79, needs work:</span> the layout mostly adapts, but one or two checks fail. Fix them in the order below.</li>
+                <li><span class="text-red-400 font-semibold">Below 50, not mobile friendly:</span> the page most likely has no viewport tag or no responsive layout at all.</li>
+            </ul>
+            <p>Fix in this order, because each step affects the next measurement:</p>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">Viewport tag first.</span> Add <span class="text-white">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span> to every page.</li>
+                <li><span class="text-white font-medium">Then horizontal overflow.</span> Find fixed-width elements and give them fluid widths with <span class="text-white">max-width: 100%</span>.</li>
+                <li><span class="text-white font-medium">Then font size.</span> Body text should be at least 16px on phones.</li>
+                <li><span class="text-white font-medium">Then tap targets.</span> Buttons and links need enough size and space to tap without mistakes.</li>
+                <li><span class="text-white font-medium">Re-test after each fix.</span> One change at a time shows you exactly what helped.</li>
+            </ol>
+            <p>Which pages should you test? Start with the homepage, then the pages that bring calls or sales: service pages, product pages, contact and checkout. A mobile-friendly homepage does not help if the contact page fails.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -157,18 +192,6 @@
                     <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Is my website mobile friendly?</h3>
                 <p class="text-[#A6A4A6] text-sm">Enter your URL in the test above. If the score is 80 or higher, your website is mobile friendly. Below that, the report shows what to fix first.</p>
-            </div>
-            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
-                <h3 class="text-white font-semibold mb-1">Is my site mobile friendly?</h3>
-                <p class="text-[#A6A4A6] text-sm">The same test works for any site — paste the address and run it. You get a score plus a list of fixes in seconds.</p>
-            </div>
-            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
-                <h3 class="text-white font-semibold mb-1">How do I check if my website is mobile friendly?</h3>
-                <p class="text-[#A6A4A6] text-sm">Paste your website address into the checker and run the test. It loads your page at a phone size and checks the viewport, font sizes, tap targets, and layout.</p>
-            </div>
-            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
-                <h3 class="text-white font-semibold mb-1">How do I check a website for mobile friendly design?</h3>
-                <p class="text-[#A6A4A6] text-sm">Use the same test: it renders the page like a real phone, so you see exactly what mobile visitors see.</p>
             </div>
         </section>
 
