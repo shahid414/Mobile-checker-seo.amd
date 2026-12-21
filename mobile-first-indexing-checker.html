@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "No \u2014 it is an independent check that fetches with Googlebot user-agent strings. To see what Google itself indexed, use Search Console's URL Inspection tool."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is mobile-first indexing still a thing in 2026?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Google completed the move to mobile-first indexing in October 2023 and crawls with Googlebot Smartphone only. There is no desktop index to fall back on."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does responsive design guarantee parity?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Almost always, because both devices get the same HTML. The exceptions are content hidden with CSS on small screens and scripts that remove elements on phones. This checker catches both."}
     }
   ]
 }
@@ -158,6 +168,47 @@
                 <p>That is why parity matters: a paragraph, heading or piece of structured data that exists on desktop but not on mobile no longer exists for Google. The risk lies in dynamic serving, separate mobile URLs and themes that trim content for phones. With responsive design these conditions usually hold on their own, because both devices get the same HTML.</p>
         </section>
 
+
+        <!-- Signals -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">What this checker compares</h2>
+            <p>The checker fetches your URL twice, once as Googlebot Smartphone and once as Googlebot Desktop, then compares the signals Google uses for indexing:</p>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Title and meta description.</span> Different titles on mobile mean a different search result.</li>
+                <li><span class="text-white font-medium">H1 and content.</span> Headings and paragraphs missing on mobile are not indexed.</li>
+                <li><span class="text-white font-medium">Canonical and robots tags.</span> A mobile page pointing its canonical elsewhere can drop out of the index.</li>
+                <li><span class="text-white font-medium">Structured data.</span> Schema present on desktop but missing on mobile loses rich results.</li>
+                <li><span class="text-white font-medium">Links and images.</span> Internal links and image alt text should match on both versions.</li>
+                <li><span class="text-white font-medium">Viewport and status.</span> The mobile fetch must return the same successful page, fitted to a phone screen.</li>
+            </ul>
+            <p>Every row is marked Match, Differs or Missing, so you can fix the exact signal instead of guessing.</p>
+        </section>
+
+        <!-- Common problems -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Common mobile-first indexing problems</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Trimmed mobile content.</span> Themes that hide paragraphs, tabs or accordions on phones to "keep it clean" also hide them from Google.</li>
+                <li><span class="text-white font-medium">Missing schema on mobile.</span> Structured data added only to the desktop template never reaches the index.</li>
+                <li><span class="text-white font-medium">Different titles.</span> A shorter mobile title changes what searchers see and click.</li>
+                <li><span class="text-white font-medium">Blocked resources.</span> CSS or JavaScript blocked in robots.txt stops Google rendering the mobile page properly.</li>
+                <li><span class="text-white font-medium">Separate mobile URLs.</span> Old m. subdomains often drift out of sync with the desktop site.</li>
+            </ul>
+            <p>Responsive design avoids most of this, because phones and desktops receive the same HTML. Dynamic serving and separate mobile sites need this parity check after every change.</p>
+        </section>
+
+        <!-- Fix order -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">What to fix first when parity fails</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">Missing content first.</span> Anything absent on mobile is absent from Google's index.</li>
+                <li><span class="text-white font-medium">Then title, H1 and canonical.</span> These decide how the page is understood and which URL ranks.</li>
+                <li><span class="text-white font-medium">Then schema and internal links.</span> These support rich results and crawl paths.</li>
+                <li><span class="text-white font-medium">Re-check after each fix.</span> Then confirm in Search Console URL Inspection what Google actually indexed.</li>
+            </ol>
+            <p>Pair this with the <a href="/" class="text-[#F43F5E] underline">mobile friendliness checker</a> for layout and tap targets, and the <a href="/mobile-seo-checker" class="text-[#F43F5E] underline">mobile SEO checker</a> for on-page signals.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -172,6 +223,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Does it use real Googlebot?</h3>
                 <p class="text-[#A6A4A6] text-sm">No — it is an independent check that fetches with Googlebot user-agent strings. To see what Google itself indexed, use Search Console's URL Inspection tool.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Is mobile-first indexing still a thing in 2026?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. Google completed the move to mobile-first indexing in October 2023 and crawls with Googlebot Smartphone only. There is no desktop index to fall back on.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Does responsive design guarantee parity?</h3>
+                <p class="text-[#A6A4A6] text-sm">Almost always, because both devices get the same HTML. The exceptions are content hidden with CSS on small screens and scripts that remove elements on phones. This checker catches both.</p>
             </div>
         </section>
 
