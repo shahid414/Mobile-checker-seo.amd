@@ -73,7 +73,7 @@
       "name": "How is this different from Google's test?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Google retired its Mobile-Friendly Test in December 2023. This tool replaces it with a live check of the same signals, plus a full Lighthouse test when a PageSpeed API key is set."
+        "text": "Google retired its Mobile-Friendly Test in December 2023. This tool replaces it with a live check of the same signals, plus a score and the exact fix for every failing check."
       }
     },
     {
@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "Fix the viewport tag first \u2014 every other measurement depends on it. Then fix horizontal overflow, then font sizes."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test a competitor's website?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. The test works on any public URL. Testing the pages ranking above you shows whether mobile usability is part of their advantage."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my site look fine on my phone but fail the test?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Your phone may be larger than the test screen, or a cached version may hide the problem. The test uses a common phone width, so a fail there means many visitors see the same issue."}
     }
   ]
 }
@@ -153,6 +163,43 @@
                 <p>Google retired its own Mobile-Friendly Test in December 2023, but mobile usability still matters — Google ranks the version its smartphone crawler sees. If this test finds issues, fix the viewport tag first, then the layout, then the font sizes.</p>
         </section>
 
+
+        <!-- Score -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">What your mobile friendly score means</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-emerald-400 font-semibold">80–100, mobile friendly.</span> The page fits a phone screen, text is readable and buttons are easy to tap.</li>
+                <li><span class="text-amber-400 font-semibold">50–79, needs work.</span> The layout adapts, but one or two checks fail. The report lists them with fixes.</li>
+                <li><span class="text-red-400 font-semibold">Below 50, not mobile friendly.</span> Usually a missing viewport tag or no responsive CSS at all. Phones shrink a desktop layout and visitors must zoom.</li>
+            </ul>
+            <p>A single score is a summary, not the whole story. Read the failing rows: one failed viewport check matters more than three small warnings.</p>
+        </section>
+
+        <!-- Which pages -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Which pages should you test?</h2>
+            <p>Start with the homepage, but do not stop there. Templates differ, and the page that fails is often not the homepage:</p>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Money pages.</span> Service, product, pricing and checkout pages, where a bad mobile layout costs real sales.</li>
+                <li><span class="text-white font-medium">Contact and booking pages.</span> Forms are the first thing to break on small screens.</li>
+                <li><span class="text-white font-medium">Blog and article templates.</span> Long text, tables and embedded videos overflow easily.</li>
+                <li><span class="text-white font-medium">Landing pages.</span> Ad traffic is mostly mobile, so a failing landing page wastes the click you paid for.</li>
+            </ul>
+            <p>For the step-by-step method, including checking on a real phone, read <a href="/how-to-check-mobile-friendly" class="text-[#F43F5E] underline">how to check if a website is mobile friendly</a>.</p>
+        </section>
+
+        <!-- After test -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">After the test: the full mobile check</h2>
+            <p>This test answers one question: does the page work on a phone? Three more checks complete the picture:</p>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><a href="/mobile-seo-checker" class="text-[#F43F5E] underline">Mobile SEO checker</a> for the on-page signals Google reads on mobile.</li>
+                <li><a href="/website-speed-test" class="text-[#F43F5E] underline">Website speed test</a> for Lighthouse scores and Core Web Vitals.</li>
+                <li><a href="/mobile-first-indexing-checker" class="text-[#F43F5E] underline">Mobile-first indexing checker</a> to confirm mobile and desktop serve Google the same content.</li>
+            </ol>
+            <p>Run all four after a redesign, and the mobile version of your site will hold no surprises.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -162,11 +209,19 @@
             </div>
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">How is this different from Google's test?</h3>
-                <p class="text-[#A6A4A6] text-sm">Google retired its Mobile-Friendly Test in December 2023. This tool replaces it with a live check of the same signals, plus a full Lighthouse test when a PageSpeed API key is set.</p>
+                <p class="text-[#A6A4A6] text-sm">Google retired its Mobile-Friendly Test in December 2023. This tool replaces it with a live check of the same signals, plus a score and the exact fix for every failing check.</p>
             </div>
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">What should I fix first after a failed test?</h3>
                 <p class="text-[#A6A4A6] text-sm">Fix the viewport tag first — every other measurement depends on it. Then fix horizontal overflow, then font sizes.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Can I test a competitor's website?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. The test works on any public URL. Testing the pages ranking above you shows whether mobile usability is part of their advantage.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Why does my site look fine on my phone but fail the test?</h3>
+                <p class="text-[#A6A4A6] text-sm">Your phone may be larger than the test screen, or a cached version may hide the problem. The test uses a common phone width, so a fail there means many visitors see the same issue.</p>
             </div>
         </section>
 
