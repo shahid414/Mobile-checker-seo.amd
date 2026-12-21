@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "Not directly \u2014 but valid schema can win rich results, and rich results win more clicks."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should schema markup go on the page?",
+      "acceptedAnswer": {"@type": "Answer", "text": "JSON-LD can sit in the head or the body. Most sites put it in the head so it loads with the page metadata."}
+    },
+    {
+      "@type": "Question",
+      "name": "How many schema blocks can a page have?",
+      "acceptedAnswer": {"@type": "Answer", "text": "As many as the page needs. A guide page often has Article, FAQPage and BreadcrumbList together. Each block must be valid on its own."}
     }
   ]
 }
@@ -153,6 +163,33 @@
                 <p>The most common mistake is invalid JSON: one missing comma breaks the whole block and Google ignores it. This validator catches that before you publish, and lists the types so you can see what Google will read.</p>
         </section>
 
+
+        <!-- Types -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Schema types worth adding, by page</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Homepage:</span> WebSite and Organization, so Google knows the brand behind the site.</li>
+                <li><span class="text-white font-medium">Articles and guides:</span> Article, with author and dates that match the page.</li>
+                <li><span class="text-white font-medium">FAQ sections:</span> FAQPage, with questions and answers exactly as visitors see them.</li>
+                <li><span class="text-white font-medium">Local services:</span> LocalBusiness, with real phone, area and opening hours only.</li>
+                <li><span class="text-white font-medium">Products:</span> Product, with real price and availability.</li>
+                <li><span class="text-white font-medium">Every inner page:</span> BreadcrumbList, so search results show the page path instead of a raw URL.</li>
+            </ul>
+        </section>
+
+        <!-- Mistakes -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Common schema mistakes</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Invalid JSON.</span> One missing comma or quote breaks the whole block. This validator catches it.</li>
+                <li><span class="text-white font-medium">Fake ratings and reviews.</span> Invented stars can earn a manual action. Only mark up real reviews.</li>
+                <li><span class="text-white font-medium">Schema that does not match the page.</span> FAQ schema for questions visitors cannot see is ignored or penalised.</li>
+                <li><span class="text-white font-medium">Missing on mobile.</span> Schema added only to the desktop template never reaches Google's mobile index. Check with the <a href="/mobile-first-indexing-checker" class="text-[#F43F5E] underline">mobile-first indexing checker</a>.</li>
+                <li><span class="text-white font-medium">Wrong URLs.</span> Placeholder domains left in schema tell Google the page belongs somewhere else.</li>
+            </ul>
+            <p>Validate after every template change, then confirm the full page with the <a href="/mobile-seo-checker" class="text-[#F43F5E] underline">mobile SEO checker</a>.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +204,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Does schema improve rankings?</h3>
                 <p class="text-[#A6A4A6] text-sm">Not directly — but valid schema can win rich results, and rich results win more clicks.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Where should schema markup go on the page?</h3>
+                <p class="text-[#A6A4A6] text-sm">JSON-LD can sit in the head or the body. Most sites put it in the head so it loads with the page metadata.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">How many schema blocks can a page have?</h3>
+                <p class="text-[#A6A4A6] text-sm">As many as the page needs. A guide page often has Article, FAQPage and BreadcrumbList together. Each block must be valid on its own.</p>
             </div>
         </section>
 
