@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "Yes \u2014 Core Web Vitals are part of Google's ranking systems. But good scores do not guarantee top positions; the most relevant content can still rank with weak speed."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my mobile score lower than my desktop score?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The mobile test uses a mid-range phone profile and a slower network, so the same page scores lower. That gap is normal. Judge your page by the mobile score, because that is what most visitors and Google see."}
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I test my page speed?",
+      "acceptedAnswer": {"@type": "Answer", "text": "After every design change, new plugin or new template, and once a month on your top pages. Scores drift as pages collect new scripts and images."}
     }
   ]
 }
@@ -153,6 +163,39 @@
                 <p>The biggest wins are usually the same: compress the largest image and serve it at the right size, remove unused JavaScript, and give images width and height so the layout does not shift while loading.</p>
         </section>
 
+
+        <!-- Core Web Vitals -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Core Web Vitals explained: LCP, INP and CLS</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">LCP, Largest Contentful Paint.</span> How long the biggest visible element, usually the hero image or headline, takes to appear. Good is <span class="text-white">2.5 seconds or less</span>. A slow LCP makes the page feel broken, even if the rest loads fast.</li>
+                <li><span class="text-white font-medium">INP, Interaction to Next Paint.</span> How quickly the page reacts when a visitor taps or clicks. Good is <span class="text-white">200 milliseconds or less</span>. Heavy JavaScript is the usual cause of a bad INP.</li>
+                <li><span class="text-white font-medium">CLS, Cumulative Layout Shift.</span> How much the layout jumps around while loading. Good is <span class="text-white">0.1 or less</span>. Images without width and height, and late-loading banners, cause most shifts.</li>
+            </ul>
+            <p>This test reports all three from a live Lighthouse run. For a deeper guide, read <a href="/core-web-vitals-explained" class="text-[#F43F5E] underline">Core Web Vitals explained</a>.</p>
+        </section>
+
+        <!-- Why mobile speed -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Why mobile speed matters more than desktop speed</h2>
+            <p>Most Google searches happen on phones, and Google indexes the mobile version of your site first. A page that flies on office Wi-Fi can crawl on a mid-range phone with a weak signal, and that slower experience is the one Google measures.</p>
+            <p>Visitors feel it too. Every extra second of loading gives people a reason to go back and tap the next result. Speed will not save weak content, but a slow page wastes good content.</p>
+            <p>That is why this test uses mobile emulation with a throttled connection, the same profile PageSpeed Insights uses, instead of a fast desktop run that flatters the score.</p>
+        </section>
+
+        <!-- Make faster -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">How to make your page faster: fix in this order</h2>
+            <ol class="list-decimal pl-5 space-y-2">
+                <li><span class="text-white font-medium">Shrink the largest image.</span> Compress it, serve the size phones actually need, and use modern formats like WebP. This is usually the biggest LCP win.</li>
+                <li><span class="text-white font-medium">Give every image width and height.</span> The browser reserves the space, so the layout stops jumping. This fixes most CLS.</li>
+                <li><span class="text-white font-medium">Cut unused JavaScript.</span> Remove plugins, trackers and libraries the page does not need. This helps INP and loading together.</li>
+                <li><span class="text-white font-medium">Load below-the-fold images lazily.</span> The first screen should not wait for images nobody has scrolled to.</li>
+                <li><span class="text-white font-medium">Re-test after each fix.</span> One change at a time shows exactly what helped, and stops you fixing what was never broken.</li>
+            </ol>
+            <p>Test your homepage first, then your busiest pages. A fast homepage with a slow contact or checkout page still loses the visitor at the last step.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +210,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Does speed affect Google rankings?</h3>
                 <p class="text-[#A6A4A6] text-sm">Yes — Core Web Vitals are part of Google's ranking systems. But good scores do not guarantee top positions; the most relevant content can still rank with weak speed.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Why is my mobile score lower than my desktop score?</h3>
+                <p class="text-[#A6A4A6] text-sm">The mobile test uses a mid-range phone profile and a slower network, so the same page scores lower. That gap is normal. Judge your page by the mobile score, because that is what most visitors and Google see.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">How often should I test my page speed?</h3>
+                <p class="text-[#A6A4A6] text-sm">After every design change, new plugin or new template, and once a month on your top pages. Scores drift as pages collect new scripts and images.</p>
             </div>
         </section>
 
