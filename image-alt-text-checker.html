@@ -83,6 +83,16 @@
         "@type": "Answer",
         "text": "Yes \u2014 it helps images rank in image search, and it is a small accessibility signal for the page as a whole."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between alt text and a caption?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Alt text replaces the image for people who cannot see it. A caption is visible text under the image that adds context for everyone. Good pages use both, saying different things."}
+    },
+    {
+      "@type": "Question",
+      "name": "Should file names matter too?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. A descriptive file name like red-christmas-tree.jpg helps image search. Rename images before uploading, not after."}
     }
   ]
 }
@@ -153,6 +163,31 @@
                 <p>Decorative images should have an empty alt attribute (alt=&quot;&quot;) so screen readers skip them. Every meaningful image — products, diagrams, screenshots — needs a short, honest description of what it shows.</p>
         </section>
 
+
+        <!-- Writing alt -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">How to write good alt text</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Describe what matters.</span> "Technician testing a refrigerator compressor" beats "image123.jpg" and "fridge repair fridge repair".</li>
+                <li><span class="text-white font-medium">Keep it short.</span> One sentence, usually under 125 characters, so screen readers do not ramble.</li>
+                <li><span class="text-white font-medium">Skip "image of".</span> Screen readers already announce it is an image.</li>
+                <li><span class="text-white font-medium">Linked images describe the destination.</span> A logo linking home should say the brand name, not "logo".</li>
+                <li><span class="text-white font-medium">Decorative images get empty alt.</span> alt="" tells screen readers to skip pure decoration.</li>
+            </ul>
+        </section>
+
+        <!-- Mistakes -->
+        <section class="space-y-4 text-[#A6A4A6] text-sm sm:text-base leading-relaxed bg-[#151515]/40 p-8 rounded-2xl border border-[#252525]/60">
+            <h2 class="text-2xl font-bold text-white">Common alt text mistakes</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><span class="text-white font-medium">Missing alt attribute entirely.</span> Screen readers then read the file name aloud.</li>
+                <li><span class="text-white font-medium">Keyword stuffing.</span> Alt text written for Google instead of people helps neither.</li>
+                <li><span class="text-white font-medium">Same alt on every image.</span> A gallery where every photo has identical alt text describes nothing.</li>
+                <li><span class="text-white font-medium">Important text only inside images.</span> Prices, offers and instructions baked into a banner are invisible to search engines.</li>
+            </ul>
+            <p>Alt text is one of the eight signals in the <a href="/mobile-seo-checker" class="text-[#F43F5E] underline">mobile SEO checker</a>. Fix it there page by page, starting with product and service images.</p>
+        </section>
+
         <!-- FAQ -->
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -167,6 +202,14 @@
             <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
                 <h3 class="text-white font-semibold mb-1">Can alt text help SEO?</h3>
                 <p class="text-[#A6A4A6] text-sm">Yes — it helps images rank in image search, and it is a small accessibility signal for the page as a whole.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">What is the difference between alt text and a caption?</h3>
+                <p class="text-[#A6A4A6] text-sm">Alt text replaces the image for people who cannot see it. A caption is visible text under the image that adds context for everyone. Good pages use both, saying different things.</p>
+            </div>
+            <div class="bg-[#151515]/50 border border-[#252525]/80 p-5 rounded-2xl">
+                <h3 class="text-white font-semibold mb-1">Should file names matter too?</h3>
+                <p class="text-[#A6A4A6] text-sm">Yes. A descriptive file name like red-christmas-tree.jpg helps image search. Rename images before uploading, not after.</p>
             </div>
         </section>
 
